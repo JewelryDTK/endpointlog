@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Rss } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { ContributionCard } from '@/components/site-parts';
 import { articleUrl, posts, topics } from '@/lib/content';
 import { websiteSchema } from '@/lib/seo';
@@ -45,7 +45,6 @@ export default function Home() {
             </a>
           ))}
         </nav>
-        <a className="plain-link" href="/feed.xml"><Rss size={15} /> RSS feed</a>
       </aside>
       </div>
     </main>

@@ -60,12 +60,17 @@ export function ArticleLibrary() {
 
   return (
     <>
-      <div className="knowledge-controls">
+      <header className="mast">
+        <div className="shell">
+          <div><p className="edition">Article archive</p><h1>Knowledge</h1></div>
         <form action="/knowledge/" method="get" className="knowledge-search" onSubmit={submitSearch}>
           <Search size={19} aria-hidden="true" />
-          <input aria-label="Search knowledge" placeholder="Search titles, topics and summaries" type="search" name="q" value={search} onChange={(event) => setSearch(event.target.value)} />
+          <input aria-label="Search knowledge" placeholder="Search articles and topics" type="search" name="q" value={search} onChange={(event) => setSearch(event.target.value)} />
           <button type="submit">Search</button>
         </form>
+        </div>
+      </header>
+      <section className="shell knowledge-library" aria-label="Article archive">
         <div className="filter-groups">
           <fieldset>
             <legend>Topic</legend>
@@ -82,13 +87,13 @@ export function ArticleLibrary() {
             </div>
           </fieldset>
         </div>
-      </div>
+      <div>
       <div className="results-header">
-        <p><strong>{filtered.length}</strong> {filtered.length === 1 ? 'article' : 'articles'}</p>
+        <p aria-live="polite"><strong>{filtered.length}</strong> {filtered.length === 1 ? 'article' : 'articles'}</p>
         {(filters.topic || filters.type || filters.query) && <a href="/knowledge/" onClick={(event) => { event.preventDefault(); updateFilters({ topic: '', type: '', query: '' }); }}>Clear filters <X size={15} /></a>}
       </div>
       {filtered.length ? (
-        <div className="contribution-grid contribution-stack">{filtered.map((post) => <ContributionCard key={post.id} post={post} />)}</div>
+        <div key={filterUrl(filters)} className="contribution-grid contribution-stack">{filtered.map((post) => <ContributionCard key={post.id} post={post} />)}</div>
       ) : (
         <section className="empty-state">
           <Search size={30} />
@@ -97,6 +102,8 @@ export function ArticleLibrary() {
           <a className="button" href="/knowledge/" onClick={(event) => { event.preventDefault(); updateFilters({ topic: '', type: '', query: '' }); }}>Show all articles</a>
         </section>
       )}
+      </div>
+      </section>
     </>
   );
 }

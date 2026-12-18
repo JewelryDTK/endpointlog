@@ -44,18 +44,21 @@ export const posts = rawPosts.map((post) => ({
 export type Post = (typeof posts)[number];
 export const articleUrl = (post: Post) => `/article/${post.slug}`;
 
-export const toolDetails: Record<number, { problem: string; technology: string[]; outcome: string }> = {
+export const toolDetails: Record<number, { name: string; problem: string; technology: string[]; outcome: string }> = {
   941: {
+    name: 'Intune lab reset · v2',
     problem: 'Resetting a lab tenant should never hit the wrong tenant or remove something you cannot get back.',
     technology: ['PowerShell 7', 'Microsoft Graph', 'Intune'],
     outcome: 'Scan 36 object types, back up each one as JSON, then delete only after typing the tenant domain.',
   },
   572: {
+    name: 'Intune lab reset · original',
     problem: 'Leftover policies and configuration make lab tenants difficult to reset between demos.',
     technology: ['PowerShell', 'Microsoft Graph', 'Intune'],
     outcome: 'Preview configuration across 25 categories, then explicitly confirm a lab policy reset.',
   },
   438: {
+    name: 'Autopilot group tags',
     problem: 'Assigning Windows Autopilot group tags one device at a time does not scale.',
     technology: ['PowerShell', 'Windows Autopilot', 'Microsoft Graph'],
     outcome: 'Apply group tags in bulk through a repeatable, auditable workflow.',
