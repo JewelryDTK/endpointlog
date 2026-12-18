@@ -178,7 +178,9 @@ figcaption {font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px}
   .entry h2 {font-size:18px}
   .entry-meta {font-size:12px;gap:9px}
   .lead h2 {font-size:26px}
-  .lead img {display:none}
+  .lead:has(img) h2 {max-width:calc(100% - 88px);min-height:60px;text-wrap:balance}
+  .lead img {position:absolute;right:0;top:38px;width:78px;pointer-events:none}
+  .lead p {margin-top:14px}
   .rail {margin-top:30px;border-top:1px solid var(--ink);padding-top:20px}
   .rail nav {margin-top:20px}
   .page-heading,.article-heading,.about-hero {padding-block:26px 20px}
