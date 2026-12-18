@@ -1,3 +1,9 @@
+@font-face {
+  font-family:Inter;
+  src:url('/inter.woff2') format('woff2');
+  font-weight:100 900;
+  font-display:swap;
+}
 /* EndpointLog */
 :root {
   --ink:#17212c;
@@ -5,7 +11,7 @@
   --blue:#174eae;
   --line:#dce1e6;
   --mono:ui-monospace,Consolas,"Liberation Mono",monospace;
-  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
   color:var(--ink);
   background:#fff;
 }
@@ -56,22 +62,26 @@ nav [aria-current=page] {border-color:var(--blue);color:var(--blue);font-weight:
 .site-footer nav:last-child {margin-left:auto}
 
 /* Journal */
-.journal {display:grid;grid-template-columns:minmax(0,1fr) 238px;gap:7%;padding-top:48px}
+.journal {display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:5%;padding-top:36px}
 .section-heading {gap:14px;padding-bottom:15px;border-bottom:2px solid var(--ink)}
 .section-heading h1 {font-size:24px}
 .section-heading a {flex-shrink:0}
-.entry {position:relative;border-bottom:1px solid var(--line);padding:22px 0}
-.entry h2 {margin:6px 0;font-size:20px}
+.entry {display:flex;align-items:center;gap:26px;position:relative;border-bottom:1px solid var(--line);padding:22px 0}
+.entry>div {flex:1}
+.entry h2 {margin:6px 0;font-size:19px}
+.entry-art {flex:none;width:144px;height:auto;display:block;border-radius:4px}
+.entry:hover .entry-art {filter:saturate(1.2)}
+.rail section {background:#f2f5f9;padding:20px}
 .entry h2 a:after {content:"";position:absolute;inset:0}
 .entry p,.rail p,.tool-details p,.contact-options p {color:var(--muted);font-size:15px;line-height:1.5}
 .entry-meta,.tool-title-row,.article-meta,.article-classification,.tech-list {
   display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);flex-wrap:wrap
 }
-.entry-meta time,.tool-title-row,.rail nav span {font:12px/1.5 var(--mono)}
+.entry-meta time,.tool-title-row,.rail nav span {font-size:12px;font-variant-numeric:tabular-nums}
 .entry-meta span:first-of-type {color:var(--blue);border-left:1px solid #bec6cf;padding-left:12px;line-height:1}
-.lead {display:flex;align-items:center;gap:22px;padding:24px 0}
-.lead img {width:24%;flex-shrink:0}
-.lead h2 {font: bold 32px/1.12 Georgia,serif;letter-spacing:-.032em;margin:10px 0}
+.lead {padding:24px 0}
+.lead .entry-art {width:32%}
+.lead h2 {font-size:27px;line-height:1.18;letter-spacing:-.032em;margin:10px 0}
 .older {margin-top:22px}
 .rail {font-size:14px;padding-top:3px}
 .profile {display:flex;gap:14px;align-items:center;font-size:17px;letter-spacing:-.02em}
@@ -84,7 +94,7 @@ nav [aria-current=page] {border-color:var(--blue);color:var(--blue);font-weight:
 
 /* Archive and tools */
 .page-heading,.about-hero,.article-heading {padding-block:42px 26px}
-.page-heading p,.about-hero p,.article-heading>p {font-size:16px;color:var(--muted);margin-top:9px;max-width:68ch}
+.page-heading p,.about-hero p,.article-heading>div>p {font-size:16px;color:var(--muted);margin-top:9px;max-width:68ch}
 .knowledge-controls {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;border-block:1px solid var(--line)}
 .knowledge-search {display:flex;align-items:center;gap:8px;border:1px solid #aeb8c4;padding:0 12px;flex:1;font-size:14px}
 .knowledge-search input {width:100%;min-width:0;border:0;padding:12px 0;background:none}
@@ -105,14 +115,18 @@ legend {float:left;padding:0;width:66px;color:var(--muted)}
 .tool-action {position:absolute;top:20px;right:0}
 
 /* Reading */
+.mobile-toc {display:none}
+.article-prose {grid-column:1;grid-row:1}
 .article-heading,.article-layout {width:min(982px,91%)}
-.article-heading {border-bottom:1px solid var(--line)}
+.article-heading {display:grid;grid-template-columns:minmax(0,1fr) 28%;align-items:center;gap:4%;border-bottom:1px solid var(--line)}
+.article-cover img {border-radius:4px;width:100%}
+.article-cover {cursor:zoom-in}
 .article-classification {display:inline-flex;margin-left:18px;vertical-align:top}
-.article-heading h1 {font: bold clamp(29px,3vw,39px)/1.13 Georgia,serif;max-width:32ch;margin-top:18px}
+.article-heading h1 {font-size:clamp(26px,3vw,34px);line-height:1.16;max-width:32ch;margin-top:18px}
 .article-meta {margin-top:18px;gap:18px}
 .article-meta a,.article-meta span {display:flex;align-items:center;gap:7px}
 .article-meta img {width:32px}
-.article-layout {display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:6%;padding-block:30px}
+.article-layout {display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:6%;padding-block:30px}
 .article-toc {grid-column:2;grid-row:1;align-self:start;position:sticky;top:20px;max-height:90vh;overflow:auto}
 .article-toc nav {display:grid;gap:10px;font-size:14px;line-height:1.4;color:var(--muted);margin-top:10px}
 .article-prose,.legal-content {min-width:0;overflow-wrap:anywhere;line-height:1.75;font-size:17px;color:#28323c}
@@ -174,17 +188,19 @@ figcaption {font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px}
   .journal {display:block;padding-top:26px}
   .section-heading h1,.section-heading h2 {font-size:20px}
   .section-heading {padding-bottom:12px}
-  .entry {padding:18px 0}
+  .entry {display:block;padding:18px 0}
   .entry h2 {font-size:18px}
   .entry-meta {font-size:12px;gap:9px}
-  .lead h2 {font-size:26px}
-  .lead:has(img) h2 {max-width:calc(100% - 88px);min-height:60px;text-wrap:balance}
-  .lead img {position:absolute;right:0;top:38px;width:78px;pointer-events:none}
-  .lead p {margin-top:14px}
-  .rail {margin-top:30px;border-top:1px solid var(--ink);padding-top:20px}
+  .lead h2 {font-size:22px}
+  .entry h2 {max-width:calc(100% - 95px);min-height:60px;text-wrap:balance}
+  .entry .entry-art {position:absolute;right:0;top:44px;width:82px;pointer-events:none}
+  .entry p {margin-top:10px}
+  .rail {margin-top:30px}
   .rail nav {margin-top:20px}
   .page-heading,.article-heading,.about-hero {padding-block:26px 20px}
   .article-prose,.legal-content {font-size:16px}
+  .article-heading {display:block}
+  .article-cover {display:block;width:min(100%,360px);margin:18px auto 0}
   .article-meta {gap:8px 14px}
   .article-classification {display:flex;margin:12px 0}
   .article-prose h2 {font-size:21px}

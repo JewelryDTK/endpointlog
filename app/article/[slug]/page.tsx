@@ -55,6 +55,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
         ],
       }).replace(/</g, '\\u003c') }} />
       <header className="article-heading shell">
+        <div>
         <a href="/knowledge" className="back-link"><ArrowLeft size={16} /> Knowledge</a>
         <div className="article-classification">
           <span className={`type-badge type-${post.type.toLowerCase()}`}>{post.type}</span>
@@ -66,6 +67,10 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
           <a href="/about"><img src="/assets/jewelry.jpg" alt="" width="44" height="44" /><span><strong>Jewelry Kenepa</strong></span></a>
           <span><Clock3 size={16} /> {post.minutes} min read</span><span>{post.date}</span>
         </div>
+        </div>
+        <a className="article-cover" href={post.image} aria-label="View full cover image" target="_blank" rel="noopener noreferrer">
+          <img src={post.image} alt={post.title} width="480" height="260" />
+        </a>
       </header>
       <div className="shell article-layout">
         <details className="mobile-toc"><summary>On this page</summary>{contents}</details>

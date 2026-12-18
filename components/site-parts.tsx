@@ -13,7 +13,7 @@ export function ContributionCard({ post, lead = false }: { post: Post; lead?: bo
         <h2><a href={articleUrl(post)}>{post.title}</a></h2>
         <p>{post.summary}</p>
       </div>
-      {lead && post.id === 941 && <img src="/assets/stack.svg" alt="" width="182" height="178" />}
+      <img className="entry-art" src={post.image} alt="" width="180" height="100" loading={lead ? "eager" : "lazy"} />
     </article>
   );
 }
