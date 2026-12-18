@@ -30,6 +30,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
   if (!post) notFound();
   const blocks = post.blocks as ArticleBlock[];
   const sections = blocks.flatMap((block, index) => block.type === 'h2' || block.type === 'h3' ? [{ text: block.text, index }] : []);
+  const contents = <nav>{sections.length ? sections.map((section) => <a key={section.index} href={`#section-${section.index}`}>{section.text}</a>) : <a href="#article-content">Read the contribution</a>}</nav>;
   const related = posts.filter((item) => item.id !== post.id && item.topics.some((topic) => post.topics.includes(topic))).slice(0, 3);
   const structuredData = {
     '@context': 'https://schema.org',
@@ -62,18 +63,17 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
         <h1>{post.title}</h1>
         <p>{post.summary}</p>
         <div className="article-meta">
-          <a href="/about"><img src="/assets/jewelry.jpg" alt="" width="44" height="44" /><span><strong>Jewelry Kenepa</strong><small>Author and practitioner</small></span></a>
+          <a href="/about"><img src="/assets/jewelry.jpg" alt="" width="44" height="44" /><span><strong>Jewelry Kenepa</strong></span></a>
           <span><Clock3 size={16} /> {post.minutes} min read</span><span>{post.date}</span>
         </div>
       </header>
-      <div className="shell article-cover"><img src={post.image} alt={post.title} width="1200" height="620" /></div>
       <div className="shell article-layout">
+        <details className="mobile-toc"><summary>On this page</summary>{contents}</details>
         <aside className="article-toc">
           <span className="micro-label">On this page</span>
-          <nav>{sections.length ? sections.map((section) => <a key={section.index} href={`#section-${section.index}`}>{section.text}</a>) : <a href="#article-content">Read the contribution</a>}</nav>
+          {contents}
         </aside>
         <article className="article-prose" id="article-content">
-          <div className="article-summary"><span className="micro-label">At a glance</span><p>{post.summary}</p></div>
           {blocks.map((block, index) =>
             block.type === 'h2' ? <h2 id={`section-${index}`} key={index}>{block.text}</h2> :
             block.type === 'h3' ? <h3 id={`section-${index}`} key={index}>{block.text}</h3> :
@@ -85,13 +85,13 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
           )}
           <div className="article-author">
             <img src="/assets/jewelry.jpg" alt="Jewelry Kenepa" width="64" height="64" />
-            <div><span className="micro-label">Documented by</span><h2>Jewelry Kenepa</h2><p>Senior Technical Consultant sharing practical knowledge from the Microsoft workplace.</p><a href="/about">About Jewelry <ArrowRight size={15} /></a></div>
+            <div><h2>Jewelry Kenepa</h2><p>Senior Workplace Engineer sharing practical knowledge from the Microsoft workplace.</p><a href="/about">About Jewelry <ArrowRight size={15} /></a></div>
           </div>
         </article>
       </div>
       <section className="shell related-section">
-        <div className="section-heading"><div><span className="micro-label">Continue exploring</span><h2>Related knowledge</h2></div><a className="plain-link" href="/knowledge">All contributions <ArrowRight size={16} /></a></div>
-        <div className="contribution-grid contribution-stack">{related.map((item) => <ContributionCard key={item.id} post={item} showAuthor />)}</div>
+        <div className="section-heading"><div><h2>Related articles</h2></div><a className="plain-link" href="/knowledge">All articles <ArrowRight size={16} /></a></div>
+        <div className="contribution-grid contribution-stack">{related.map((item) => <ContributionCard key={item.id} post={item} />)}</div>
       </section>
     </main>
   );

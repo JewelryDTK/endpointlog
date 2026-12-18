@@ -84,17 +84,17 @@ export function ArticleLibrary() {
         </div>
       </div>
       <div className="results-header">
-        <p><strong>{filtered.length}</strong> {filtered.length === 1 ? 'contribution' : 'contributions'}</p>
+        <p><strong>{filtered.length}</strong> {filtered.length === 1 ? 'article' : 'articles'}</p>
         {(filters.topic || filters.type || filters.query) && <a href="/knowledge/" onClick={(event) => { event.preventDefault(); updateFilters({ topic: '', type: '', query: '' }); }}>Clear filters <X size={15} /></a>}
       </div>
       {filtered.length ? (
-        <div className="contribution-grid contribution-stack">{filtered.map((post) => <ContributionCard key={post.id} post={post} showAuthor />)}</div>
+        <div className="contribution-grid contribution-stack">{filtered.map((post) => <ContributionCard key={post.id} post={post} />)}</div>
       ) : (
         <section className="empty-state">
           <Search size={30} />
-          <h2>No matching contributions</h2>
+          <h2>No matching articles</h2>
           <p>Try a broader search or remove one of the filters.</p>
-          <a className="button" href="/knowledge/" onClick={(event) => { event.preventDefault(); updateFilters({ topic: '', type: '', query: '' }); }}>Show all knowledge</a>
+          <a className="button" href="/knowledge/" onClick={(event) => { event.preventDefault(); updateFilters({ topic: '', type: '', query: '' }); }}>Show all articles</a>
         </section>
       )}
     </>
