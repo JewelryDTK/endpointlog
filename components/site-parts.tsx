@@ -1,9 +1,9 @@
 import { articleUrl, type Post } from '@/lib/content';
 import { CookieSettingsButton } from './cookie-consent';
 
-export function ContributionCard({ post, lead = false }: { post: Post; lead?: boolean }) {
+export function ContributionCard({ post }: { post: Post }) {
   return (
-    <article className={lead ? 'entry lead' : 'entry'}>
+    <article className="entry">
       <div>
         <div className="entry-meta">
           <time dateTime={new Date(post.date + ' 00:00:00 GMT').toISOString().slice(0, 10)}>{post.date}</time>
@@ -13,7 +13,7 @@ export function ContributionCard({ post, lead = false }: { post: Post; lead?: bo
         <h2><a href={articleUrl(post)}>{post.title}</a></h2>
         <p>{post.summary}</p>
       </div>
-      <img className="entry-art" src={post.image} alt="" width="180" height="100" loading={lead ? "eager" : "lazy"} />
+      <img className="entry-art" src={post.image} alt="" width="180" height="100" loading="lazy" />
     </article>
   );
 }

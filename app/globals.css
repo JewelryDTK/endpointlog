@@ -62,9 +62,25 @@ nav [aria-current=page] {border-color:var(--blue);color:var(--blue);font-weight:
 .site-footer nav:last-child {margin-left:auto}
 
 /* Journal */
+.spotlight {background:#101f36;color:white}
+.spotlight a {display:grid;grid-template-columns:1fr 48%;gap:5%;align-items:center;padding-block:32px}
+.spotlight a:hover {color:white}
+.spotlight a:focus-visible {outline-color:#80ccff}
+.edition {color:#81d1ff;font:600 12px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.spotlight h1 {font-size:clamp(28px,3.1vw,38px);line-height:1.1;letter-spacing:-.04em;margin:12px 0;text-wrap:balance}
+.spotlight p {color:#ccdaeb;max-width:48ch;font-size:15px}
+.spotlight img {width:100%;max-height:286px;object-fit:contain}
+.read-story {display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-top:22px}
+.read-story span {font-weight:400;font-size:13px;color:#b1c2da;margin-left:10px}
+.spotlight a:hover svg {transform:translateX(4px)}
+@media(prefers-reduced-motion:no-preference){.read-story svg {transition:transform .18s}}
+@media(min-width:721px){
+  .journal .entry {flex-direction:row-reverse;gap:22px}
+  .journal .entry-art {width:26%}
+}
+
 .journal {display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:5%;padding-top:36px}
 .section-heading {gap:14px;padding-bottom:15px;border-bottom:2px solid var(--ink)}
-.section-heading h1 {font-size:24px}
 .section-heading a {flex-shrink:0}
 .entry {display:flex;align-items:center;gap:26px;position:relative;border-bottom:1px solid var(--line);padding:22px 0}
 .entry>div {flex:1}
@@ -79,9 +95,6 @@ nav [aria-current=page] {border-color:var(--blue);color:var(--blue);font-weight:
 }
 .entry-meta time,.tool-title-row,.rail nav span {font-size:12px;font-variant-numeric:tabular-nums}
 .entry-meta span:first-of-type {color:var(--blue);border-left:1px solid #bec6cf;padding-left:12px;line-height:1}
-.lead {padding:24px 0}
-.lead .entry-art {width:32%}
-.lead h2 {font-size:27px;line-height:1.18;letter-spacing:-.032em;margin:10px 0}
 .older {margin-top:22px}
 .rail {font-size:14px;padding-top:3px}
 .profile {display:flex;gap:14px;align-items:center;font-size:17px;letter-spacing:-.02em}
@@ -185,13 +198,15 @@ figcaption {font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px}
   .mobile-menu {display:block}
   .header-inner {min-height:58px}
   .wordmark-mark {width:146px}
+  .spotlight a {grid-template-columns:1fr;gap:20px;padding-block:24px}
+  .spotlight img {width:min(100%,440px);justify-self:center}
+  .read-story {margin-top:14px}
   .journal {display:block;padding-top:26px}
   .section-heading h1,.section-heading h2 {font-size:20px}
   .section-heading {padding-bottom:12px}
   .entry {display:block;padding:18px 0}
   .entry h2 {font-size:18px}
   .entry-meta {font-size:12px;gap:9px}
-  .lead h2 {font-size:22px}
   .entry h2 {max-width:calc(100% - 95px);min-height:60px;text-wrap:balance}
   .entry .entry-art {position:absolute;right:0;top:44px;width:82px;pointer-events:none}
   .entry p {margin-top:10px}
