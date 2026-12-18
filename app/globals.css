@@ -249,6 +249,22 @@ figcaption {font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px}
   .consent-actions button {padding:8px}
 }
 
+.mobile-menu[open] summary span:first-child {transform:translateY(7px) rotate(45deg)}
+.mobile-menu[open] summary span:nth-child(2) {opacity:0}
+.mobile-menu[open] summary span:last-child {transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu summary {min-height:44px;align-content:center}
+.mobile-menu nav {transform-origin:top right;border-radius:6px;box-shadow:0 10px 24px #101f361a}
+.filter-row a:active,.mobile-menu a:active {background:#d7e7fa;color:#12366d}
+.mast-link:active,.read-story:active {color:#81d1ff}
+@media (pointer:coarse) {
+  .filter-row a {min-width:44px;justify-content:center}
+  .filter-row a,.mobile-menu a,.mast-link,.knowledge-search button {display:flex;align-items:center;min-height:44px}
+  .knowledge-search input {font-size:16px}
+}
+@media (prefers-contrast:more) {
+  :root {--muted:#303d4b;--line:#798490}
+  .mast p,.spotlight p {color:white}
+}
 /* Keep the header still while content changes. */
 @media (prefers-reduced-motion:no-preference) {
   @view-transition {navigation:auto}
@@ -260,10 +276,15 @@ figcaption {font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px}
   }
   ::view-transition-group(active-section) {animation-duration:280ms;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
   ::view-transition-old(root),::view-transition-new(root) {animation-duration:170ms}
-  .knowledge-library .contribution-grid,.empty-state,.mobile-menu[open] nav {
-    animation:reveal 220ms cubic-bezier(.2,.8,.2,1)
+  .knowledge-library .contribution-grid,.empty-state {animation:reveal 160ms ease-out}
+  .mobile-menu summary span {transition:transform 240ms cubic-bezier(.2,.85,.25,1),opacity 120ms}
+  .mobile-menu[open] nav {animation:open-menu 230ms cubic-bezier(.2,.85,.25,1)}
+  .mast-link,.knowledge-search button,.filter-row a,.mobile-menu summary {
+    transition:transform 300ms cubic-bezier(.2,.9,.3,1.15),background-color 140ms,color 140ms
   }
-  .filter-row a {transition:background-color 160ms ease,color 160ms ease}
+  .mast-link:active,.knowledge-search button:active,.filter-row a:active,.mobile-menu summary:active {
+    transform:scale(.97);transition-duration:85ms,0ms,0ms
+  }
   .entry-art,.tool-card img,.article-cover img,.plain-link svg,.mast-link svg,.read-story svg,.tool-action svg,.rail nav svg {
     transition:transform 270ms cubic-bezier(.2,.8,.2,1)
   }
@@ -274,4 +295,5 @@ figcaption {font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px}
   }
   .entry:active .entry-art,.spotlight a:active img,.tool-card:active img {transform:scale(.985);transition-duration:90ms}
 }
-@keyframes reveal {from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:none}}
+@keyframes reveal {from {opacity:.55} to {opacity:1}}
+@keyframes open-menu {from {opacity:0;transform:scale(.94)} to {opacity:1;transform:none}}
